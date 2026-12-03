@@ -1,0 +1,42 @@
+[
+  {
+    "id": "2026-12-03-kindness",
+    "title": "《A Little Kindness》：从一扇窗，点亮一条街",
+    "url": "https://collectivedigital.uk/christmas/2026",
+    "author": "Collective",
+    "orientation": "landscape",
+    "category": "ai-short-film",
+    "tags": [
+      "节日短片",
+      "IP叙事",
+      "针织质感"
+    ],
+    "intro_background": "英国利物浦创意工作室 Collective 于 12 月 1 日推出自己的圣诞短片。主角是小女孩和知更鸟 Pip。影片先把视线收在一扇亮着灯的窗上，再带观众走进邻居们的生活。",
+    "intro_production": "团队先确定故事和角色，用 AI 辅助图像与动画制作，再剪辑、配音效。Pip 的针织羽毛、街区的微缩质感和各家窗户的暖光让镜头保持连贯。此处 GIF 轮播工作室公开的四张剧照，原片见作品页。",
+    "intro_concept": "观众先认出一个角色，再跟着它看见善意传给下一个人。做节日 IP 内容时，可以把一个小动作交给不同角色接力，让结尾照应第一镜。",
+    "collected_date": "2026-12-03",
+    "gif_a_url": "https://raw.githubusercontent.com/mostdesign01-sudo/AIGC-/main/frontend/public/creative-previews/2026-12-03/kindness.gif",
+    "cover_url": "https://collectivedigital.uk/images/christmas/2026/film-thumbnail.webp",
+    "source_notes": "工作室作品与剧照：https://collectivedigital.uk/christmas/2026；上线时间见 https://www.wirralonline.co.uk/a-little-kindness-collective-christmas-film-liverpool/"
+  },
+  {
+    "id": "2026-12-03-christmas-star",
+    "title": "《A Star for Christmas》：用一次相遇介绍两个角色",
+    "url": "https://contra.com/p/XXWcmvUv-a-star-for-christmas-cinematic-ai-animated-short-film",
+    "author": "Doreen Valencia · Tiny Fluff Stories",
+    "orientation": "vertical",
+    "category": "ip-character",
+    "tags": [
+      "双角色",
+      "竖屏短片",
+      "角色一致性"
+    ],
+    "intro_background": "Doreen Valencia 在 11 月 30 日发布了这部竖屏动画的作品记录。兔子 Mochi 遇见从圣诞星星落下的小猫 Kiko，故事说的是两个角色怎样成为朋友。",
+    "intro_production": "作者记录了使用 Seedance 2.5 制作动画的过程，也写到如何保留已定稿的动作，再做放大和 4K 后期。这里截取作者作品页预览中的约三秒，可对照两只角色在同一镜头里的比例和服饰。",
+    "intro_concept": "竖屏里让两张脸同时进入近景，一方看向另一方，观众就能读懂关系。双 IP 内容也可以从“谁先靠近、谁做出回应”写分镜，再决定要不要加台词。",
+    "collected_date": "2026-12-03",
+    "gif_a_url": "https://raw.githubusercontent.com/mostdesign01-sudo/AIGC-/main/frontend/public/creative-previews/2026-12-03/christmas-star.gif",
+    "cover_url": "https://media.contra.com/video/upload/fl_progressive/q_auto:best,w_2200/jown9530fcoktvkcoivr.webp",
+    "source_notes": "日期、工具与预览来自作者作品页。作者另附作品链接 https://youtube.com/shorts/AenbJFNFnfg"
+  }
+]
