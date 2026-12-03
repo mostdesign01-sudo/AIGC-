@@ -5,9 +5,13 @@ import type { CreativeVideo, Feed, WeekSummary, WeeklySlot } from './types'
 /**
  * 数据来源：
  *  1. 构建时打包进来的 feed.json（scripts/build_feed.py 产出）——永远可用，Vercel 静态部署零依赖。
- *  2. 可选：VITE_API_BASE 指向 FastAPI 后端时，加载后用 /api/v1/creative/feed 覆盖，拿到实时数据。
+ *  2. 打开页面后从已配置的 API 或创意站主分支更新；网络不可用时保留快照。
  */
 const API_BASE = (import.meta.env.VITE_API_BASE as string | undefined)?.replace(/\/+$/, '') || ''
+
+const feedURL = API_BASE
+  ? `${API_BASE}/api/v1/creative/feed`
+  : 'https://raw.githubusercontent.com/mostdesign01-sudo/AIGC-/main/frontend/src/data/feed.json'
 
 interface FeedState {
   feed: Feed
@@ -26,15 +30,19 @@ const state = reactive<FeedState>({
 let refreshed = false
 
 export async function refreshFromApi(force = false): Promise<void> {
-  if (!API_BASE || (refreshed && !force)) return
+  if (state.loading || (refreshed && !force)) return
   refreshed = true
   state.loading = true
   state.error = null
   try {
-    const res = await fetch(`${API_BASE}/api/v1/creative/feed`, { headers: { Accept: 'application/json' } })
+    const res = await fetch(feedURL, { cache: 'no-cache', headers: { Accept: 'application/json' } })
     if (!res.ok) throw new Error(`HTTP ${res.status}`)
     const data = (await res.json()) as Feed
-    if (Array.isArray(data.videos)) {
+    if (!Array.isArray(data.videos) || !Array.isArray(data.categories) || !Array.isArray(data.days) || !Array.isArray(data.weeks) || !data.slot_labels) {
+      throw new Error('作品数据不完整')
+    }
+    const updated = Date.parse(data.generated_at)
+    if (Number.isFinite(updated) && updated >= Date.parse(state.feed.generated_at)) {
       state.feed = data
       state.source = 'api'
     }
